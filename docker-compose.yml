@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+ # 自動執行 docker build
+
+    ports:
+      - "127.0.0.1:5000:5000"  # 自動執行 -p 127.0.0.1:5000:5000
+
+#你想讓自己電腦上的瀏覽器可以開啟網頁 (http://localhost:5000)，但不希望同一個 Wi-Fi 下的其他同事或外部網路連到你的容器。
+#你需要在 docker-compose.yml 中明確指定綁定 IP 為 127.0.0.1。
+
+#綁定 IP (127.0.0.1): 主機端口 (5000): 容器端口 (5000)
+
+# 容器端口 (5000)：容器內部 Flask 應用程式實際在監聽的 Port。
+#必須跟你的 Flask 程式碼 (app.run(port=5000)) 或 Dockerfile (EXPOSE 5000) 裡設定的一模一樣，
+#不能隨便改，否則 Docker 會把流量轉發到一個沒人聽的空 Port 。
+
+
+#docker run 指令(在終端機打一長串指令)和 
+#docker compose（使用 docker-compose.yml把設定寫在 .yml 檔案裡，用簡短指令啟動）的主要差別，
+#在於操作的複雜度與可維護性，特別是當專案變大時。
